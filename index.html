@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids' Brain-Booster Activity Creation Engine - The Ultimate Puzzle Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15112B; --paper:#FFF8E7; --violet:#6C3CFF; --orange:#FF6B2C;
+  --lime:#C8F03C; --pink:#FF5CA8; --sky:#5CC8FF; --muted:#5B5675;
+  --w:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);font-size:18px;line-height:1.6;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(21,17,43,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,17,43,.07) 1px,transparent 1px);
+  background-size:34px 34px;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:92%;max-width:var(--w);margin:0 auto}
+section{padding:5.5rem 0}
+.mono{font-family:'Space Mono',monospace}
+.eyebrow{display:inline-block;font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:.35rem .8rem;border-radius:99px;margin-bottom:1.2rem}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);margin-bottom:1rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:680px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+mark{background:var(--lime);padding:0 .2em;border-radius:6px;color:var(--ink)}
+mark.o{background:var(--orange);color:#fff}
+mark.v{background:var(--violet);color:#fff}
+mark.p{background:var(--pink);color:#fff}
+
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);padding:1.8rem}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35rem;padding:1.05rem 2rem;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);transition:.15s;cursor:pointer;text-align:center}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.btn:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ink)}
+.btn.o{background:var(--orange);color:#fff}
+.btn.block{display:block;width:100%}
+.btn-note{display:block;margin-top:1rem;font-weight:700;font-size:.95rem;color:var(--muted)}
+.sticker{display:inline-block;font-family:'Space Mono',monospace;font-weight:700;font-size:.85rem;background:var(--pink);color:#fff;border:3px solid var(--ink);padding:.3rem .8rem;border-radius:10px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink)}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--ink)}
+.ticker div{display:inline-block;padding:.6rem 0;animation:tick 28s linear infinite;font-family:'Space Mono',monospace;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.ticker span{margin:0 1.6rem}.ticker span:nth-child(even){color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{padding:4rem 0 5rem}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);margin-bottom:1.2rem}
+.hero h1 .hl{display:inline-block;background:var(--violet);color:#fff;padding:0 .25em;border-radius:14px;transform:rotate(-2deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.hero .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;padding:.45rem 1rem;border:3px solid var(--ink);border-radius:12px;margin-bottom:1.4rem;box-shadow:4px 4px 0 var(--ink)}
+.hero p.sub{font-size:1.25rem;color:var(--muted);margin-bottom:1.8rem;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.chip.hi{background:var(--lime);box-shadow:3px 3px 0 var(--ink)}
+.chip{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}
+.ws{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:9px 9px 0 var(--ink);padding:1rem;transform:rotate(2deg);position:relative}
+.ws .cap{font-family:'Space Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;display:flex;justify-content:space-between}
+.wsgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.wsgrid i{font-style:normal;font-family:'Space Mono',monospace;font-weight:700;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(.8rem,2vw,1.1rem);border-radius:6px;background:#F4F1FF}
+.wsgrid i.w0{background:var(--lime)}.wsgrid i.w1{background:var(--pink);color:#fff}.wsgrid i.w2{background:var(--sky)}.wsgrid i.w3{background:var(--orange);color:#fff}.wsgrid i.w4{background:var(--violet);color:#fff}
+.ws .find{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;font-family:'Space Mono',monospace;font-size:.75rem}
+.ws .find b{border:2px solid var(--ink);border-radius:6px;padding:.1rem .45rem}
+
+/* browser frame video */
+.browser{margin:4rem auto 0;max-width:880px;border:3px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--ink);background:#fff;overflow:hidden}
+.browser .bar{display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-bottom:3px solid var(--ink);background:var(--lime)}
+.browser .bar i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.browser .bar span{margin-left:.6rem;font-family:'Space Mono',monospace;font-size:.75rem;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:.1rem .8rem}
+.video-box{position:relative;padding-bottom:56.25%;height:0;background:#000}
+.video-cover{position:absolute;inset:0;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;background:#000}
+.video-cover img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.video-cover:hover img{opacity:.72}
+.play-btn{position:absolute;width:96px;height:96px;background:var(--orange);border:4px solid var(--ink);border-radius:50%;box-shadow:6px 6px 0 var(--ink);display:flex;align-items:center;justify-content:center;transition:.2s}
+.play-btn::after{content:'';border-style:solid;border-width:18px 0 18px 30px;border-color:transparent transparent transparent #fff;margin-left:7px}
+.video-cover:hover .play-btn{transform:scale(1.08) rotate(8deg)}
+.hero-cta{text-align:center;margin-top:3rem}
+.mockup{margin:3.5rem auto 0;max-width:900px;border:3px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink)}
+
+/* struggle */
+.dark{background:var(--ink);color:#fff}
+.dark h2{color:#fff}.dark .lead{color:#C9C4E8}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.phase{background:#241E47;border:3px solid #fff;border-radius:18px;padding:1.6rem;position:relative;overflow:hidden}
+.phase .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:5rem;line-height:.8;position:absolute;right:.6rem;top:.6rem;opacity:.18}
+.phase .ph{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--lime);letter-spacing:.1em}
+.phase h4{font-size:1.5rem;margin:.5rem 0 .7rem}
+.phase p{font-size:.96rem;color:#D6D2EE;line-height:1.5}
+
+/* gold rush */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem 0}
+.bigq{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;margin:2rem 0 2.5rem}
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.prob .em{font-size:2.4rem;display:block;margin-bottom:.4rem}
+.prob h4{font-size:1.4rem;margin-bottom:.5rem}
+.prob:nth-child(1){background:#FFE3D6}.prob:nth-child(2){background:#FFD9EA}.prob:nth-child(3){background:#E3DBFF}.prob:nth-child(4){background:#D8F4FF}
+
+/* solution */
+.sol{background:var(--violet);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.sol h2{color:#fff}.sol .lead{color:#E6DDFF}
+.sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.sol-grid .card{color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1.4rem}
+.sol-grid h4{font-size:1.25rem;margin:.4rem 0}
+.sol-grid p{font-size:.98rem;line-height:1.5}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);font-weight:800}
+.alert{margin-top:2.5rem;background:var(--lime);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:1.2rem 1.5rem;display:flex;gap:1rem;align-items:center;font-weight:700}
+.alert span{font-size:2rem}
+
+/* engines */
+.engine{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:4.5rem}
+.engine.rev .pic{order:2}
+.pic{position:relative}
+.pic img{border:3px solid var(--ink);border-radius:20px;box-shadow:9px 9px 0 var(--ink);width:100%;background:#fff}
+.pic .num{position:absolute;top:-22px;left:-14px;width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:2rem;box-shadow:4px 4px 0 var(--ink);transform:rotate(-8deg);z-index:2}
+.engine h3{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:.8rem}
+.skill{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;padding:.25rem .8rem;border-radius:8px;margin-bottom:1rem}
+.ex{margin-top:1rem;background:#FFE8F2;border:3px dashed var(--pink);border-radius:14px;padding:.8rem 1rem;font-family:'Space Mono',monospace;font-weight:700}
+
+/* bonuses */
+.bonus{margin-top:4.5rem;border:3px solid var(--ink);border-radius:26px;box-shadow:9px 9px 0 var(--ink);padding:2.6rem;display:grid;gap:2rem;align-items:center}
+.bonus.b1{background:var(--sky);text-align:center}
+.bonus.b2{background:var(--orange);color:#fff;grid-template-columns:1fr 1.3fr}
+.bonus.b2 img{border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.bonus h3{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:.8rem}
+.pills{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.4rem 0}
+.pill{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:.5rem 1rem;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.b2 .list{display:flex;flex-direction:column;gap:.5rem;margin:1.2rem 0;font-weight:700}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3rem}
+.why .card{text-align:center}
+.why .ic{width:84px;height:84px;margin:0 auto 1rem;border-radius:24px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:2.6rem;transform:rotate(-5deg)}
+.why .card:nth-child(1) .ic{background:var(--lime)}.why .card:nth-child(2) .ic{background:var(--sky)}.why .card:nth-child(3) .ic{background:var(--pink)}
+.why h4{font-size:1.5rem;margin-bottom:.5rem}
+
+/* compare */
+.cmp{max-width:820px;margin:3rem auto 2.5rem;border:3px solid var(--ink);border-radius:22px;box-shadow:9px 9px 0 var(--ink);overflow:hidden;background:#fff;text-align:left}
+.cmp .r{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink)}
+.cmp .r>div{padding:1.1rem 1.4rem}
+.cmp .r>div:first-child{background:#F3F0FF;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.cmp .r>div:last-child{font-weight:700;background:#F3FFD0}
+.cmp .h{border-top:0;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem}
+.cmp .h>div{text-decoration:none!important;background:var(--ink)!important;color:#fff!important}
+.cmp .h>div:last-child{color:var(--lime)!important}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3rem;counter-reset:s}
+.step{position:relative;padding-top:2.8rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-26px;left:1.4rem;width:56px;height:56px;border-radius:50%;background:var(--violet);color:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.8rem;box-shadow:4px 4px 0 var(--ink)}
+.step h4{font-size:1.5rem;margin-bottom:.5rem}
+
+/* niches */
+.niches{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
+.niche{display:flex;gap:1.1rem;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:1.2rem 1.3rem;box-shadow:5px 5px 0 var(--ink);transition:.15s}
+.niche:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.niche .k{flex:0 0 44px;height:44px;border-radius:12px;background:var(--lime);border:3px solid var(--ink);font-family:'Space Mono',monospace;font-weight:700;display:flex;align-items:center;justify-content:center}
+.niche:nth-child(3n+2) .k{background:var(--pink);color:#fff}.niche:nth-child(3n) .k{background:var(--sky)}
+.niche p{font-size:.98rem;line-height:1.5}
+.niche strong{display:block;font-family:'Bricolage Grotesque';font-size:1.15rem;margin-bottom:.2rem}
+.stop{text-align:center;margin-top:3.5rem}
+.stop p{font-weight:700}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.who .card{padding:1.4rem}
+.who h4{font-size:1.25rem;margin-bottom:.5rem}
+.who p{font-size:.97rem;line-height:1.5}
+.who .card:nth-child(1){background:#FFF3B8}.who .card:nth-child(2){background:#FFD9EA}.who .card:nth-child(3){background:#D8F4FF}.who .card:nth-child(4){background:#E3DBFF}
+
+/* income */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.stat{border:3px solid #fff;border-radius:20px;padding:1.8rem;text-align:center;background:#241E47}
+.stat b{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:3.4rem;line-height:1}
+.stat:nth-child(1) b{color:var(--orange)}.stat:nth-child(2) b{color:var(--lime)}.stat:nth-child(3) b{color:var(--sky)}
+.stat span{color:#C9C4E8}
+.est{background:#fff;color:var(--ink);border:3px solid var(--lime);border-radius:24px;box-shadow:9px 9px 0 var(--lime);padding:2.4rem;margin:4rem auto 0;max-width:860px}
+.est h3{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--violet);margin-bottom:.8rem}
+.est img{border:3px solid var(--ink);border-radius:14px;margin:1.4rem 0;width:100%}
+.est .q{background:#EFEAFF;border-radius:12px;padding:1rem 1.2rem;font-weight:700}
+
+/* guarantee */
+.guar{background:var(--lime);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.guar-box{display:grid;grid-template-columns:200px 1fr;gap:2.5rem;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--ink);padding:2.6rem}
+.guar-box img{width:180px;margin:0 auto;animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(6deg) scale(1.04)}}
+.guar-box h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.guar-box a.mail{font-weight:700;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:3px}
+.guar-steps{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+
+/* faq */
+.faq{max-width:820px;margin:3rem auto 0;display:grid;gap:1rem}
+details{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:1.1rem 1.4rem}
+summary{cursor:pointer;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.25rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:1.6rem;line-height:1;color:var(--orange)}
+details[open] summary::after{content:'–'}
+details p{margin-top:.7rem;color:var(--muted)}
+
+/* pricing */
+.price{background:var(--orange);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.price h2{color:#fff}
+.price .lead{color:#fff;margin:0 auto}
+.pbox{max-width:620px;margin:3rem auto 0;background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--ink);padding:2.6rem}
+.pbox .row{display:flex;justify-content:space-between;gap:1rem;border-bottom:2px dashed #B9B3D6;padding:.7rem 0;font-weight:500}
+.pbox .row b{font-weight:700}
+.pbox .disc{color:#E11D48;font-weight:800;font-size:1.15rem}
+.pbox .tot{font-weight:800;font-size:1.15rem;border-bottom:0;border-top:3px solid var(--ink);margin-top:.5rem;padding-top:1rem}
+.big{font-family:'Bricolage Grotesque';font-weight:800;font-size:6.5rem;line-height:1;margin-top:1.6rem}
+.big small{display:block;font-family:'Space Mono';font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.secure{margin-top:1.2rem;font-weight:700;font-size:.95rem}
+
+/* ps */
+.ps{padding:4rem 0}
+.psbox{max-width:820px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:2.2rem;position:relative}
+.psbox::before{content:'P.S.';position:absolute;top:-24px;left:24px;background:var(--pink);color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem;padding:.2rem 1rem;border:3px solid var(--ink);border-radius:12px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+.psbox p{margin-bottom:1rem}
+.psbox p:last-child{margin-bottom:0}
+.psbox a.mail{font-weight:800;background:var(--lime);padding:.1rem .5rem;border-radius:6px;border:2px solid var(--ink);word-break:break-all}
+
+/* footer */
+footer{background:var(--ink);color:#B8B3D9;padding:3rem 0 6rem;text-align:center}
+footer .links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem}
+footer .links a{color:#fff;font-weight:700;border-bottom:3px solid var(--lime)}
+footer .links a:hover{color:var(--lime)}
+footer p{font-size:.9rem;margin-top:.4rem}
+footer a.mail{color:var(--lime)}
+
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);border-top:3px solid var(--lime);padding:.7rem 1rem;display:none;align-items:center;justify-content:space-between;gap:1rem;color:#fff}
+.sticky b{font-family:'Bricolage Grotesque';font-size:1.4rem}
+.sticky small{display:block;font-size:.75rem;color:#C9C4E8;line-height:1.2}
+.sticky .btn{font-size:1rem;padding:.7rem 1.2rem;box-shadow:3px 3px 0 #000;border-radius:12px}
+
+/* scramble lab */
+.lab{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--ink);padding:2.4rem;max-width:820px;margin:3rem auto 0;text-align:center}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1.8rem 0 1rem;min-height:70px}
+.tiles i{font-style:normal;font-family:'Space Mono',monospace;font-weight:700;font-size:2rem;width:58px;height:66px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);background:var(--sky);animation:pop .35s ease both}
+.tiles i:nth-child(3n+1){background:var(--lime)}.tiles i:nth-child(3n+2){background:var(--pink);color:#fff}
+.tiles.solved i{background:var(--violet);color:#fff}
+@keyframes pop{from{transform:translateY(14px) scale(.6);opacity:0}}
+.lab .answer{min-height:2rem;font-weight:700;font-family:'Space Mono',monospace;color:var(--violet)}
+.lab .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.lab .btn{font-size:1.1rem;padding:.8rem 1.4rem}
+
+
+/* what you get */
+.get{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin-top:3.2rem;text-align:left}
+.gcard{position:relative;display:flex;flex-direction:column}
+.gcard h3{font-size:1.7rem;margin:.5rem 0 .6rem}
+.gcard ul{list-style:none;margin:.8rem 0 1rem;display:grid;gap:.4rem;font-weight:500}
+.gcard li::before{content:'✓ ';font-weight:800;color:var(--violet)}
+.gcard .val{margin-top:auto;font-family:'Space Mono',monospace;font-weight:700;font-size:.9rem;color:var(--muted)}
+.gcard.hi{border-width:4px;box-shadow:9px 9px 0 var(--ink),0 0 0 7px var(--lime)}
+.gcard.hi.c1{background:var(--orange);color:#fff}
+.gcard.hi.c2{background:var(--violet);color:#fff}
+.gcard.hi li::before{color:var(--lime)}
+.gcard.hi .val{color:#fff}
+.gcard.hi img{border:3px solid var(--ink);border-radius:14px;margin:.4rem 0 .6rem;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.ribbon{position:absolute;top:-18px;right:18px;background:var(--lime);color:var(--ink);font-family:'Space Mono',monospace;font-weight:700;font-size:.8rem;padding:.35rem .8rem;border:3px solid var(--ink);border-radius:10px;transform:rotate(3deg);box-shadow:3px 3px 0 var(--ink)}
+.gcard .free{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;border:3px solid var(--ink);border-radius:10px;padding:.15rem .7rem;font-size:.95rem}
+.vocab{margin-top:3rem;text-align:left}
+.vocab .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.vocab .tabs button{font:inherit;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:.3rem .9rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.vocab .tabs button.on{background:var(--ink);color:var(--lime)}
+.vocab .tabs .more{background:var(--pink);color:#fff;cursor:default}
+.vcols{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.vcol{border:3px solid var(--ink);border-radius:16px;padding:1rem}
+.vcol:nth-child(1){background:#E8FFB0}.vcol:nth-child(2){background:#D8F4FF}.vcol:nth-child(3){background:#FFD9EA}
+.vcol h5{font-family:'Bricolage Grotesque';font-size:1.1rem;margin-bottom:.1rem}
+.vcol small{display:block;font-family:'Space Mono',monospace;font-size:.75rem;margin-bottom:.6rem}
+.vcol span{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.05rem .5rem;margin:0 .25rem .35rem 0;font-weight:700;font-size:.92rem}
+.allthemes{margin-top:1.2rem;font-size:.88rem;color:var(--muted)}
+.pbox .row.hl{background:var(--lime);border:3px solid var(--ink);border-radius:12px;padding:.7rem .9rem;margin:.3rem 0}
+@media(max-width:900px){.get{grid-template-columns:1fr}.vcols{grid-template-columns:1fr}}
+
+@media(max-width:900px){
+  body{font-size:17px}
+  section{padding:4rem 0}
+  .hero-grid,.engine,.bonus.b2,.guar-box{grid-template-columns:1fr}
+  .engine.rev .pic{order:0}
+  .phases,.sol-grid,.who{grid-template-columns:1fr 1fr}
+  .facts,.probs,.niches,.why,.steps,.stats{grid-template-columns:1fr}
+  .ws{transform:none;max-width:420px;margin:0 auto}
+  .guar-box{text-align:center}.guar-steps{justify-content:center}
+  .sticky{display:flex}
+}
+@media(max-width:560px){
+  .phases,.sol-grid,.who{grid-template-columns:1fr}
+  .tiles i{width:44px;height:52px;font-size:1.5rem}
+  .big{font-size:5rem}
+  .pbox,.bonus,.lab,.est,.guar-box{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div>
+  <span>★ One-Time $14</span><span>★ 7-Day Money-Back Guarantee</span><span>★ Full Commercial Rights</span><span>★ Auto Answer Keys</span><span>★ 5 Puzzle Engines</span><span>★ One-Time $14</span><span>★ 7-Day Money-Back Guarantee</span><span>★ Full Commercial Rights</span><span>★ Auto Answer Keys</span><span>★ 5 Puzzle Engines</span><span>★ One-Time $14</span><span>★ 7-Day Money-Back Guarantee</span><span>★ Full Commercial Rights</span><span>★ Auto Answer Keys</span><span>★ 5 Puzzle Engines</span><span>★ One-Time $14</span><span>★ 7-Day Money-Back Guarantee</span><span>★ Full Commercial Rights</span><span>★ Auto Answer Keys</span><span>★ 5 Puzzle Engines</span>
+</div></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="tag">🔥 New for 2026: The "No-Code" Engine That Automates Everything.</div>
+        <h1>Create <span class="hl">Best-Selling</span> Kids Activity Books In Minutes!</h1>
+        <p class="sub">Turn simple puzzles into <strong>Passive Income Assets</strong> on Amazon KDP, Etsy, and TeachersPayTeachers. Zero design skills required.</p>
+        <a href="#pricing" class="btn">Get Instant Access - $14 →</a>
+        <span class="btn-note">⚠️ Launch Price Expiring Soon</span>
+        <div class="chips"><span class="chip">🛡️ 7-Day Money-Back Guarantee</span><span class="chip">⚡ Instant Access</span><span class="chip hi">🎨 FREE Book Cover Pack</span><span class="chip hi">💼 Full Commercial Rights</span></div>
+      </div>
+      <div class="ws" aria-hidden="true">
+        <div class="cap"><span>Hidden Seeker</span><span>Level: Hero</span></div>
+        <div class="wsgrid" id="wsgrid"></div>
+        <div class="find"><b>PUZZLE</b><b>BRAIN</b><b>LOGIC</b><b>KIDS</b><b>FUN</b></div>
+      </div>
+    </div>
+
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>brain-booster-engine</span></div>
+      <div class="video-box">
+        <div class="video-cover" onclick="this.style.display='none'; document.getElementById('hero-video').play();">
+          <img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/cover%20.png" alt="Video Cover">
+          <div class="play-btn"></div>
+        </div>
+        <video id="hero-video" controls style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+          <source src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-FE/main/video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#pricing" class="btn o">Get Instant Access - $14</a>
+      <span class="btn-note">⚠️ Launch Price Expiring Soon</span>
+    </div>
+
+    <img class="mockup" src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/mockup%20puzzle.png" alt="Software Showcase">
+  </div>
+</header>
+
+<!-- STRUGGLE -->
+<section class="dark">
+  <div class="wrap center">
+    <span class="eyebrow">The old way</span>
+    <h2>The Frustrating <mark class="o">"4-Phase" Struggle</mark> of Manual Puzzle Creation</h2>
+    <p class="lead">Most people give up before they even finish their first book. Here is the painful reality of doing it the old way:</p>
+    <div class="phases" style="text-align:left">
+      <div class="phase"><div class="n">1</div><div class="ph">PHASE 1</div><h4>The Research Grind</h4><p>Spending hours searching for "kid-safe" words that match a theme. One "inappropriate" word and your KDP account is toast.</p></div>
+      <div class="phase"><div class="n">2</div><div class="ph">PHASE 2</div><h4>The Design Trap</h4><p>Fighting with Canva or Word to draw grids, boxes, and lines. It's a click-intensive nightmare that wastes your entire weekend.</p></div>
+      <div class="phase"><div class="n">3</div><div class="ph">PHASE 3</div><h4>The Logic Check</h4><p>Manually verifying that every puzzle is actually solvable. If you make one mistake, you'll get 1-star reviews that kill your sales.</p></div>
+      <div class="phase"><div class="n">4</div><div class="ph">PHASE 4</div><h4>The Export Fight</h4><p>Trying to get your files into high-quality PDF format without the fonts breaking or the resolution becoming blurry.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOLD RUSH -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The opportunity</span>
+    <h2>The "Educational" Gold Rush is Happening <mark>NOW</mark> 📉</h2>
+    <div class="facts">
+      <div class="card"><strong>Fact:</strong> Parents are fighting a losing battle against screens. They are desperate for high-quality, offline activities to keep their kids smart and occupied.</div>
+      <div class="card"><strong>Fact:</strong> The "Kids Activity Book" market on Amazon is worth MILLIONS.</div>
+    </div>
+    <div class="bigq">So Why Aren't You <mark class="o">Profiting</mark> From It?</div>
+    <div class="probs">
+      <div class="card prob"><span class="em">😤</span><h4>Problem #1: It's TOO HARD</h4><p>Creating a single Crossword or Logic Puzzle manually takes hours. You have to draw the grid, align the text, and pray you didn't make a typo.</p></div>
+      <div class="card prob"><span class="em">🚫</span><h4>Problem #2: It's RISKY</h4><p>One wrong word (like "gun" or "hate") in a kids' puzzle can get your KDP account banned for life. You need to verify every single word.</p></div>
+      <div class="card prob"><span class="em">😫</span><h4>Problem #3: The Formatting Nightmare</h4><p>Trying to make your puzzles look "professional" in Canva or PowerPoint is a recipe for a headache. One tiny nudge and the whole grid breaks.</p></div>
+      <div class="card prob"><span class="em">🧩</span><h4>Problem #4: The "Logic" Fail</h4><p>Nothing ruins a book faster than a puzzle that's impossible to solve. Manually checking logic for 50+ pages is a full-time job you don't have time for.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sol">
+  <div class="wrap center">
+    <span class="eyebrow">The fix</span>
+    <h2>Enter: The Kids' Brain-Booster Engine 🚀</h2>
+    <p class="lead">We spent 4 months building the ultimate "Puzzle Factory" that does the hard work for you.</p>
+    <h3 style="margin-top:2.5rem;font-size:1.6rem">What This Software Does For You:</h3>
+    <div class="sol-grid" style="text-align:left">
+      <div class="card"><span class="tick">✓</span><h4>Instant Generation</h4><p>Click "Generate" and watch a unique puzzle appear in 0.5 seconds.</p></div>
+      <div class="card"><span class="tick">✓</span><h4>Age-Perfect Modes</h4><p>Choose between "Explorer" (5-7), "Hero" (8-10), and "Master" (11-13) intelligence levels.</p></div>
+      <div class="card"><span class="tick">✓</span><h4>Auto-Answer Keys</h4><p>The software automatically creates a solution page for every puzzle. No extra work.</p></div>
+      <div class="card"><span class="tick">✓</span><h4>Commercial Rights</h4><p>You own the puzzles. Sell them on Amazon, Etsy, or your own site.</p></div>
+    </div>
+    <div class="alert" style="text-align:left"><span>⏰</span><div>This special "Early Bird" price of $14 is only available for the launch period. After launch, the price jumps to $97.</div></div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section id="youget" style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap center">
+    <span class="eyebrow">Everything included</span>
+    <h2>Here's Everything You Get For Just <mark>$14</mark></h2>
+    <p class="lead">One payment. Instant access. The software, the word database, the book covers and the right to sell what you create.</p>
+
+    <div class="get">
+      <div class="card gcard">
+        <span class="sticker" style="align-self:flex-start">THE SOFTWARE</span>
+        <h3>Kids' Brain-Booster Engine <span class="mono" style="font-size:1rem">(KidActivity GPT)</span></h3>
+        <p>Instant access in your browser. Click "Generate" and unlimited kids' puzzles appear in 0.5 seconds.</p>
+        <ul><li>5 Puzzle Engines (Scramble, Vowel Vanish, Word Search, Spy Code, Riddles)</li><li>3 Age-Perfect Modes: Explorer, Hero, Master</li><li>100% Automated Answer Keys</li><li>Download as PNG or PDF</li></ul>
+        <div class="val">Value: $67.00</div>
+      </div>
+
+      <div class="card gcard">
+        <span class="sticker" style="align-self:flex-start;background:var(--violet)">THE WORD VAULT</span>
+        <h3>Kid-Safe Vocabulary Database</h3>
+        <p>No more hunting for safe words. Every theme comes pre-loaded and sorted by age group.</p>
+        <ul><li><strong>50 themes</strong> from Space to Saving Money</li><li><strong>3 age levels</strong> per theme: Ages 5-7, 8-10, 11-13</li><li><strong>1,000+ vetted words</strong> ready to drop into any puzzle</li></ul>
+        <div class="val">Value: $15.00</div>
+      </div>
+
+      <div class="card gcard hi c1">
+        <div class="ribbon">★ FREE BONUS</div>
+        <span class="sticker" style="align-self:flex-start;background:var(--ink)">BONUS</span>
+        <h3>Premium Book Cover Pack</h3>
+        <img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/cover%20.png" alt="Book Cover Templates">
+        <p>Don't let a "DIY" cover kill your sales. High-converting cover templates designed for the kids' activity niche.</p>
+        <ul><li>Editable Canva Designs</li><li>100% KDP Ready Layouts</li><li>High-Conversion Colors</li></ul>
+        <div class="val">Real Value: $47.00 &nbsp;<span class="free">YOURS FREE TODAY</span></div>
+      </div>
+
+      <div class="card gcard hi c2">
+        <div class="ribbon">★ INCLUDED</div>
+        <span class="sticker" style="align-self:flex-start;background:var(--lime);color:var(--ink)">YOUR RIGHTS</span>
+        <h3>Full Commercial Rights</h3>
+        <p style="font-size:1.1rem">You own the puzzles you create. Turn them into products and keep what you earn.</p>
+        <ul><li>Sell on <strong>Amazon KDP</strong></li><li>Sell on <strong>Etsy</strong> and TeachersPayTeachers</li><li>Sell on <strong>your own website</strong></li><li>Full commercial rights to every PDF and image you generate</li></ul>
+        <div class="val">Value: $15.00 &nbsp;<span class="free">INCLUDED</span></div>
+      </div>
+    </div>
+
+    <div class="card vocab">
+      <span class="eyebrow">Peek inside the Vocabulary Database</span>
+      <h3 style="font-size:1.8rem;margin-bottom:.3rem">Pick a theme. See the words.</h3>
+      <div class="tabs" id="vtabs"></div>
+      <div class="vcols" id="vcols"></div>
+      <p class="allthemes"><strong>All 50 themes:</strong> Space, Ocean, Animals, Jungle, Dinosaurs, Food, Sports, School, Weather, Garden, Superheroes, Robots, Pirates, Fantasy, Spies, Vehicles, Body, Insects, Arctic, Desert, Music, Art, Healthy, Time, Clothing, Feelings, Fairy Tales, Farm, Household, Jobs, Amusement Park, Gardening, Archaeology, Camping, Construction, Invention, Geography, Astronomy, Detective, Mythology, Kitchen Tools, Fruit Basket, Vegetable Garden, Morning Routine, Innovation/Tech, Handyman/DIY, In the City, Human Senses, Saving Money, Emotions/Social.</p>
+    </div>
+
+    <div style="margin-top:3rem">
+      <a href="#pricing" class="btn o">Get Everything For $14</a>
+      <span class="btn-note">🛡️ Covered by our 7-Day Money-Back Guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRY IT -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">Try it · Word Scramble Detective</span>
+    <h2>See How <mark class="v">Fast</mark> a Puzzle Appears</h2>
+    <p class="lead">A tiny taste of the engine. Hit the button and a brand-new puzzle is built instantly.</p>
+    <div class="lab">
+      <div class="mono" style="font-size:.85rem">UNSCRAMBLE THE KID-SAFE WORD:</div>
+      <div class="tiles" id="tiles"></div>
+      <div class="answer" id="answer"></div>
+      <div class="btns">
+        <button class="btn" id="gen">Generate ⚡</button>
+        <button class="btn o" id="rev">Reveal Answer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINES -->
+<section style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">What's inside</span>
+      <h2>What Exactly Do You Get? <mark class="p">5 Powerful Puzzle Engines</mark> Inside</h2>
+      <p class="lead">Stop selling boring books. Our software creates 5 unique game modes designed to explode kids' brain power.</p>
+    </div>
+
+    <div class="engine">
+      <div class="pic"><div class="num">1</div><img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/1.png" alt="Word Scramble Example"></div>
+      <div><h3>Word Scramble Detective</h3><span class="skill">The Skill: Spelling &amp; Pattern Recognition</span><p>Kids must unscramble mixed-up letters to find the hidden word. Perfect for vocabulary testing without the stress of a "test."</p><div class="ex">Example: "OLIN" ➡️ "LION" 🦁</div></div>
+    </div>
+
+    <div class="engine rev">
+      <div class="pic"><div class="num">2</div><img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/2.png" alt="Missing Vowels Example"></div>
+      <div><h3>Vowel Vanish</h3><span class="skill">The Skill: Phonics &amp; Reading Speed</span><p>We strip the vowels from common words. Kids have to fill in 'A, E, I, O, U' to complete the word. Teachers LOVE this for early readers.</p></div>
+    </div>
+
+    <div class="engine">
+      <div class="pic"><div class="num">3</div><img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/4.png" alt="Word Search Example"></div>
+      <div><h3>Hidden Seeker (Word Search)</h3><span class="skill">The Skill: Focus &amp; Attention to Detail</span><p>The classic best-seller. Our engine hides words horizontally, vertically, and diagonally. You can generate a 20-word grid in 1 click.</p></div>
+    </div>
+
+    <div class="engine rev">
+      <div class="pic"><div class="num">4</div><img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/3.png" alt="Spy Code Example"></div>
+      <div><h3>Secret Agent "Spy Code"</h3><span class="skill">The Skill: Critical Logic &amp; Symbolism</span><p>Words are written in secret symbols (like ⭐️, 🌙, 🍎). Using a "Cipher Key," kids decode the secret message. This is highly addictive for ages 8-12.</p></div>
+    </div>
+
+    <div class="engine">
+      <div class="pic"><div class="num">5</div><img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/5.png" alt="Logic Riddle Example"></div>
+      <div><h3>Brain-Teaser Riddles</h3><span class="skill">The Skill: Lateral Thinking</span><p><em>"What has keys but no locks?"</em> Our system loads age-appropriate riddles that challenge creativity and humor.</p></div>
+    </div>
+
+    <div class="bonus b1">
+      <div>
+        <span class="sticker">BONUS #1</span>
+        <h3 style="margin-top:1rem">🎁 100% Automated Answer Keys</h3>
+        <p style="font-size:1.15rem;max-width:700px;margin:0 auto">We don't just generate the puzzle. The engine <mark>automatically creates the Solution Page</mark> for you instantly.</p>
+        <div class="pills"><div class="pill">✅ Full Solution Grid</div><div class="pill">✅ Page Number Matching</div><div class="pill">✅ "Teacher Approved" Format</div></div>
+        <p style="font-style:italic;font-weight:700">(This alone saves you 30+ minutes per book!)</p>
+      </div>
+    </div>
+
+    <div class="bonus b2">
+      <img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/cover%20.png" alt="Book Cover Templates">
+      <div>
+        <span class="sticker" style="background:var(--ink)">BONUS #2</span>
+        <h3 style="margin-top:1rem">🎁 Professionally Designed Book Covers</h3>
+        <p style="font-size:1.12rem">Don't let a "DIY" cover kill your sales. We're including <strong>high-converting book cover templates</strong> designed specifically for the kids' activity niche.</p>
+        <div class="list"><div>✅ Editable Canva Designs</div><div>✅ 100% KDP Ready Layouts</div><div>✅ High-Conversion Colors</div></div>
+        <p style="font-weight:800;font-size:1.15rem">(Real Value: $47.00 — Yours FREE Today!)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">The psychology</span>
+    <h2>Why Kids (And Parents) Are <mark class="o">Obsessed</mark> 🧠</h2>
+    <div class="why" style="text-align:center">
+      <div class="card"><div class="ic">🚀</div><h4>The Dopamine Effect</h4><p>Every time a child solves a puzzle, their brain releases dopamine. It's the same "rush" as video games, but productive. They get addicted to learning.</p></div>
+      <div class="card"><div class="ic">⚡</div><h4>Neuroplasticity</h4><p>Puzzles improve memory and cognitive speed. Parents know this, which is why they happily pay $10-$15 for a single puzzle book on Amazon.</p></div>
+      <div class="card"><div class="ic">📵</div><h4>Screen-Free Peace</h4><p>The #1 reason parents buy these books? Silence. It gives them 30-60 minutes of quiet time while their kid is happily engaged offline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section style="background:var(--pink);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap center">
+    <h2 style="color:#fff">The "Hard Way" vs. The "Engine Way"</h2>
+    <div class="cmp">
+      <div class="r h"><div>Old Way 🐢</div><div>The Engine Way 🚀</div></div>
+      <div class="r"><div>Hire a Freelancer ($50+)</div><div>One-Time $14 Payment</div></div>
+      <div class="r"><div>Wait 5 Days for Delivery</div><div>Instant (0.5 Seconds)</div></div>
+      <div class="r"><div>1 Copyright Claim Risk</div><div>100% Commercial Rights</div></div>
+      <div class="r"><div>Text Only (Boring)</div><div>Full Graphic Puzzles</div></div>
+    </div>
+    <a href="#pricing" class="btn">I Want The Easy Way</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">3 steps</span><h2>How It Works (So Simple, It's Magic) ✨</h2></div>
+    <div class="steps">
+      <div class="card step"><h4>Select Your Theme</h4><p>Choose from 50 pre-loaded themes like "Dinosaurs," "Space," "Ocean," or "Superheroes." We have covered every popular niche.</p></div>
+      <div class="card step"><h4>Click "Generate"</h4><p>The engine pulls from our "Kid-Safe Word Vault" (1,000+ vetted words) and constructs a brand new logic puzzle instantly.</p></div>
+      <div class="card step"><h4>Download &amp; Profit</h4><p>Save your PNG or PDF. Upload it to Canva to add your branding, or put it straight into your KDP book interior.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NICHES -->
+<section style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Amazon KDP</span>
+      <h2>Dominate Amazon KDP: <mark>10 Best-Selling Puzzles Categories for 2026</mark></h2>
+      <p class="lead">Stop guessing what sells on Amazon. Use our specialized engines to flood these high-demand categories right now:</p>
+    </div>
+    <div class="niches">
+      <div class="niche"><div class="k">01</div><p><strong>Large Print Word Search for Kids (Ages 4-8)</strong>Use our <b>"Hidden Seeker"</b> engine to create high-demand books with big, clear fonts. Parents search for this "First Word" niche every single day.</p></div>
+      <div class="niche"><div class="k">02</div><p><strong>Logic Puzzle Books for Smart Kids</strong>Combine our <b>"Spy Code"</b> and <b>"Brain-Teaser"</b> engines to create the ultimate logic challenge. This is the highest-priced puzzle category on Amazon KDP.</p></div>
+      <div class="niche"><div class="k">03</div><p><strong>Travel Activity Books (Road Trip Packs)</strong>Deploy the <b>"Word Scramble Detective"</b> engine to keep kids engaged during long drives. A seasonal best-seller that parents buy in bulk.</p></div>
+      <div class="niche"><div class="k">04</div><p><strong>Dinosaur &amp; Animal Puzzles</strong>Load our <b>"Hidden Seeker"</b> with prehistoric terms. This evergreen niche consistently ranks in the Top 1,000 on Amazon year-round.</p></div>
+      <div class="niche"><div class="k">05</div><p><strong>Kindergarten Sight Word Puzzles</strong>Use the <b>"Vowel Vanish"</b> engine to create phonics workbooks. Educational best-sellers that teachers and homeschooling parents crave.</p></div>
+      <div class="niche"><div class="k">06</div><p><strong>Themed Holiday Books (Christmas/Halloween)</strong>Swiftly generate an entire book in 10 minutes using the <b>"Word Scramble"</b> engine. Capture the massive Q4 shopping spikes with ease.</p></div>
+      <div class="niche"><div class="k">07</div><p><strong>STEM / Science Riddles for Kids</strong>Use the <b>"Brain-Teaser Riddles"</b> engine to teach facts about Space and Science. These unique "learning puzzles" have very low competition.</p></div>
+      <div class="niche"><div class="k">08</div><p><strong>Bedtime Brain Games</strong>Our <b>"Vowel Vanish"</b> and <b>"Spy Code"</b> engines are perfect for quiet, wind-down activities. A rapidly growing niche for parents looking for screen-free routines.</p></div>
+      <div class="niche"><div class="k">09</div><p><strong>Birthday Party Activity Packs</strong>Create age-specific puzzles (e.g., "7 Years Old") using the <b>"Hidden Seeker"</b> engine. Dominate the highly profitable kids' gift market.</p></div>
+      <div class="niche"><div class="k">10</div><p><strong>Mindfulness &amp; Positivity Puzzles</strong>Use the <b>"Word Scramble Detective"</b> with positive affirmations. This is a booming sub-niche in the children's wellness category.</p></div>
+    </div>
+    <div class="stop">
+      <p style="color:#E11D48">🛑 STOP: Don't wait until tomorrow. The price will increase once this launch ends.</p>
+      <p style="color:var(--violet);margin-bottom:1.6rem">Choose a Niche. Deploy the Engine. Get Paid. Repeat.</p>
+      <a href="#pricing" class="btn o">Start Your KDP Empire Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">Made for</span>
+    <h2>Who Needs This Tool? 👥</h2>
+    <div class="who" style="text-align:left">
+      <div class="card"><h4>📦 Amazon KDP Publishers</h4><p>Stop paying freelancers! Create 100-page Activity Books in an afternoon and flood the "Low Content" market with high-quality puzzles.</p></div>
+      <div class="card"><h4>🎨 Etsy Sellers</h4><p>Digital downloads are HUGE. Create "Printable Road Trip Packs" or "Rainy Day Activity Sheets" and sell the PDF files over and over.</p></div>
+      <div class="card"><h4>🍎 Teachers &amp; Homeschoolers</h4><p>Need a quick activity for your class? Generate a custom worksheet in 10 seconds. Keep the kids engaged while you take a break.</p></div>
+      <div class="card"><h4>🏡 Parents</h4><p>Save money on expensive store-bought books. Print unlimited puzzles for your own kids at home.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCOME -->
+<section class="dark">
+  <div class="wrap center">
+    <span class="eyebrow">Income model</span>
+    <h2>The "Set &amp; Forget" Income Model 💸</h2>
+    <p class="lead">Once you publish a book or a printable, it stays online Forever.</p>
+    <div class="stats">
+      <div class="stat"><b>$5 - $10</b><span>Per Book Royalty</span></div>
+      <div class="stat"><b>100%</b><span>Profit Margin (Digital)</span></div>
+      <div class="stat"><b>24/7</b><span>Sales Window</span></div>
+    </div>
+    <div class="est" style="text-align:left">
+      <h3>Visualizing Your Success: The KDP Profit Estimator</h3>
+      <p>We don't just give you the puzzles; we give you the <strong>Strategy</strong>. Use our built-in estimator to map out your monthly goals. See exactly how many books you need to hit your target income.</p>
+      <img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/estimator.jpg" alt="Profit Estimator Dashboard">
+      <div class="q">"Total clarity leads to total success. Stop guessing and start scaling with a data-driven approach."</div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guar">
+  <div class="wrap">
+    <div class="guar-box">
+      <img src="https://raw.githubusercontent.com/maitriukawala-sketch/puzzle-sales-page/main/guarantee.png" alt="7 Day Guarantee">
+      <div>
+        <span class="sticker">RISK-FREE</span>
+        <h2 style="margin-top:1rem">7-Day No-Questions-Asked Money Back Guarantee</h2>
+        <p style="margin-top:.8rem">We are so confident that you'll love the <strong>Kids' Brain-Booster Engine</strong> that we offer a full 7-day refund policy. If you don't feel this tool is saving you hours of work, just email us at <a class="mail" href="mailto:pateljamesgj08@gmail.com">pateljamesgj08@gmail.com</a> and we'll refund every penny. No stress, no risk.</p>
+        <div class="guar-steps"><span class="chip">1. Try the engine</span><span class="chip">2. Not happy? Email us within 7 days</span><span class="chip">3. Get a full refund</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>Frequently Asked Questions</h2></div>
+    <div class="faq">
+      <details><summary>Is this compatible with Mac and PC?</summary><p>Yes! It runs in your web browser (Chrome, Edge, Safari, Firefox). It works on any computer.</p></details>
+      <details><summary>Are there any monthly fees?</summary><p>No. Today's price is a one-time payment for lifetime access.</p></details>
+      <details><summary>Can I sell the books I make?</summary><p>Yes! You have full commercial rights to the PDF/Images you generate. You can sell them on Amazon KDP, Etsy, or your own website.</p></details>
+      <details><summary>What is your refund policy?</summary><p>We offer a 7-day money-back guarantee. If you're not satisfied with the software for any reason, contact our support at pateljamesgj08@gmail.com within 7 days of purchase for a full refund.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="price" id="pricing">
+  <div class="wrap center">
+    <span class="eyebrow">Get it now</span>
+    <h2>Secure Your Copy Now</h2>
+    <p class="lead">Price increases to $97 soon.</p>
+    <div class="pbox">
+      <div class="row"><span>Kids Brain-Booster Engine (KidActivity GPT)</span><b>$67.00</b></div>
+      <div class="row"><span>Vocabulary Database: 50 Themes × 3 Age Groups</span><b>$15.00</b></div>
+      <div class="row hl"><span>⭐ Full Commercial Rights License</span><b>$15.00</b></div>
+      <div class="row hl"><span>⭐ Bonus: Premium Book Cover Pack</span><b>$47.00</b></div>
+      <div class="row disc"><span>Instant Discount</span><span>-$130.00</span></div>
+      <div class="row tot"><span>Total Power Value</span><span>$144.00</span></div>
+      <div class="big">$14<small>One-Time Payment</small></div>
+      <div style="margin-top:1.6rem"><!-- ADD YOUR NEW CHECKOUT LINK in the href below -->
+      <a href="#" class="btn block">Click Here To Buy Now</a></div>
+      <div class="secure">🛡️ Protected by our 7-Day Money-Back Guarantee</div>
+    </div>
+  </div>
+</section>
+
+<!-- PS -->
+<section class="ps">
+  <div class="wrap">
+    <div class="psbox">
+      <p><strong>P.S.</strong> Get the full Kids' Brain-Booster Engine, 5 puzzle engines, auto answer keys, the book cover pack and commercial rights for a one-time $14, before the price goes up to $97.</p>
+      <p><strong>P.P.S.</strong> You're covered by a <strong>7-day money-back guarantee</strong>. If it's not right for you, you get a full refund.</p>
+      <p><strong>P.P.P.S.</strong> Have any problem or question? Contact me directly at <a class="mail" href="mailto:pateljamesgj08@gmail.com">pateljamesgj08@gmail.com</a>.</p>
+    </div>
+    <div class="center" style="margin-top:2.5rem">
+      <a href="#pricing" class="btn">Get Instant Access - $14</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://support-seven-eta.vercel.app/">Support</a>
+      <a href="https://privacy-five-rho.vercel.app/">Privacy Policy</a>
+      <a href="https://disclaimer-ten.vercel.app/">Disclaimer</a>
+    </div>
+    <p>Need Help? <a class="mail" href="mailto:pateljamesgj08@gmail.com">pateljamesgj08@gmail.com</a></p>
+  </div>
+</footer>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky"><div><b>$14</b><small>One-time · 7-day guarantee</small></div><a href="#pricing" class="btn">Buy Now</a></div>
+
+<script>
+// Hero word-search grid
+(function(){
+  var N=9,g=[],cls=[],seed=7;
+  function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<N*N;i++){g.push('');cls.push('')}
+  var W=[["PUZZLE",0,1,0,1],["BRAIN",2,0,1,0],["LOGIC",3,3,1,1],["KIDS",8,4,0,1],["FUN",1,8,1,0]];
+  W.forEach(function(w,k){
+    for(var i=0;i<w[0].length;i++){
+      var r=w[1]+w[3]*i,c=w[2]+w[4]*i,idx=r*N+c;
+      g[idx]=w[0][i];cls[idx]='w'+k;
+    }
+  });
+  var L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',h='';
+  for(var i=0;i<N*N;i++){
+    if(!g[i])g[i]=L[Math.floor(rnd()*26)];
+    h+='<i class="'+cls[i]+'">'+g[i]+'</i>';
+  }
+  var el=document.getElementById('wsgrid');if(el)el.innerHTML=h;
+})();
+
+
+// Vocabulary browser
+(function(){
+  var D={
+   "Space":["Sun, Moon, Star, Mars, Ship, Sky, Rock","Rocket, Planet, Comet, Meteor, Saturn, Apollo, Orbit","Astronaut, Universe, Galaxy, Nebula, Satellite, Asteroid, Gravity"],
+   "Ocean":["Fish, Crab, Seal, Blue, Wave, Sand, Shell","Turtle, Whale, Coral, Shark, Shrimp, Lobster, Trench","Seahorse, Jellyfish, Submarine, Octopus, Plankton, Anemone, Manatee"],
+   "Animals":["Lion, Tiger, Bear, Frog, Duck, Cat, Bird","Zebra, Giraffe, Monkey, Cheetah, Dolphin, Penguin, Panda","Kangaroo, Elephant, Crocodile, Hippo, Rhinoceros, Leopard, Buffalo"],
+   "Dinosaurs":["Egg, Jaw, Bone, Claw, Tail, Foot, Roar","Fossil, Raptor, Spike, Hunter, Lizard, Nest, King","Triceratops, Stegosaurus, Jurassic, Pterodactyl, Herbivore, Carnivore, Mammoth"],
+   "Pirates":["Ship, Map, Gold, Sea, Hook, Flag, Deck","Island, Anchor, Parrot, Sailor, Chest, Cannon, Shore","Treasure, Cutlass, Navigator, Adventure, Compass, Skeleton, Captain"],
+   "Robots":["Bot, Gear, Wire, Zap, Chip, Bolt, Iron","Android, Remote, Screen, Battery, Metal, Button, Laser","Artificial, Intelligence, Mechanic, Computer, Circuit, Program, Robotic"],
+   "Fantasy":["Wand, Elf, King, Gem, Oak, Tree, Gold","Wizard, Dragon, Castle, Knight, Magic, Sword, Crown","Enchanted, Mythology, Kingdom, Sorcerer, Folklore, Unicorn, Legend"],
+   "Food":["Pie, Jam, Cake, Milk, Pear, Egg, Bun","Apple, Pizza, Cheese, Cookie, Banana, Burger, Donut","Broccoli, Sandwich, Pineapple, Spaghetti, Strawberry, Muffin, Pancake"]
+  };
+  var L=[["Explorer","Ages 5-7"],["Hero","Ages 8-10"],["Master","Ages 11-13"]];
+  var tabs=document.getElementById('vtabs'),cols=document.getElementById('vcols');
+  if(!tabs||!cols)return;
+  function show(k){
+    Array.prototype.forEach.call(tabs.children,function(b){b.className=b.getAttribute('data-k')===k?'on':''});
+    cols.innerHTML=D[k].map(function(w,i){
+      return '<div class="vcol"><h5>'+L[i][0]+'</h5><small>'+L[i][1]+'</small>'+w.split(', ').map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>';
+    }).join('');
+  }
+  Object.keys(D).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('data-k',k);
+    b.onclick=function(){show(k)};tabs.appendChild(b);
+  });
+  var m=document.createElement('button');m.type='button';m.className='more';m.textContent='+42 more themes inside';tabs.appendChild(m);
+  show('Space');
+})();
+
+// Word scramble demo
+(function(){
+  var words=[["LION","🦁"],["TIGER","🐯"],["PLANET","🪐"],["ROCKET","🚀"],["OCEAN","🌊"],["DRAGON","🐉"],["PIRATE","🏴‍☠️"],["GALAXY","🌌"],["PENGUIN","🐧"],["DINOSAUR","🦖"],["RAINBOW","🌈"],["ROBOT","🤖"]];
+  var tiles=document.getElementById('tiles'),ans=document.getElementById('answer'),cur=null,last=-1;
+  function shuffle(s){
+    var a=s.split(''),t,i,j,n=0;
+    do{for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}n++}while(a.join('')===s&&n<10);
+    return a;
+  }
+  function gen(){
+    var i;do{i=Math.floor(Math.random()*words.length)}while(i===last);
+    last=i;cur=words[i];
+    tiles.className='tiles';
+    tiles.innerHTML=shuffle(cur[0]).map(function(c,k){return '<i style="animation-delay:'+(k*60)+'ms">'+c+'</i>'}).join('');
+    ans.textContent='';
+  }
+  function rev(){
+    if(!cur)return;
+    tiles.className='tiles solved';
+    tiles.innerHTML=cur[0].split('').map(function(c,k){return '<i style="animation-delay:'+(k*60)+'ms">'+c+'</i>'}).join('');
+    ans.textContent='Answer: '+cur[0]+' '+cur[1];
+  }
+  document.getElementById('gen').onclick=gen;
+  document.getElementById('rev').onclick=rev;
+  gen();
+})();
+</script>
+</body>
+</html>
